@@ -25,5 +25,6 @@ class Descritivel {
 public:
     virtual ~Descritivel() = default;
     virtual std::string texto_curto() const = 0;
+    virtual bool emprestar() = 0;
 };
 }

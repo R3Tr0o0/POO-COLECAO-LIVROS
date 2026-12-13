@@ -9,7 +9,7 @@ set(AVISOS -Wall -Wextra -Wpedantic -Wshadow -Wold-style-cast -Wcast-align
     -Wconversion -Wsign-conversion -Wnon-virtual-dtor -Wdouble-promotion
     -Wformat=2 -Werror)
 
-add_library(biblioteca src/item.cpp src/livro.cpp src/revista.cpp)
+add_library(biblioteca src/item.cpp src/livro.cpp src/revista.cpp src/servico.cpp)
 target_include_directories(biblioteca PUBLIC include)
 target_compile_options(biblioteca PRIVATE ${AVISOS})
 

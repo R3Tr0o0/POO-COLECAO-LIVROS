@@ -1,12 +1,10 @@
 #pragma once
 #include "biblioteca/item.hpp"
+#include "biblioteca/contador.hpp"
 
 namespace biblioteca {
-class Revista final : public Item {
+class Revista final : public Item, public ContadorDeInstancias<Revista> {
 public:
-    inline static int vivos = 0;
-    inline static int criados = 0;
-
     Revista(std::string titulo, std::string autor, int edicao);
     ~Revista() override;
     std::string tipo() const override;

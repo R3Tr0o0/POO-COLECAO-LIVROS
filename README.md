@@ -1,8 +1,8 @@
-# Coleção de livros — v1.0
+# Coleção de livros — v2.0
 
-Este projeto organiza uma coleção pessoal de livros e revistas. Cada item guarda título e autor, e as classes concretas acrescentam o dado que importa para cada publicação: ano do livro ou número da edição da revista.
+O projeto organiza livros e revistas por título, autor e dados de publicação. O acervo é dono dos itens e permite consultar os objetos pela classe base, sem precisar perguntar qual tipo concreto está armazenado.
 
-O acervo é dono dos itens e pode percorrê-los pela classe base. O terminal mostra os resumos, demonstra os operadores e confere os contadores de vida dos objetos.
+Na v2.0, `Colecao<T>` reaproveita a mesma ideia para guardar anos e assuntos. O serviço valida cadastros e mostra três formas de tratar falhas: `optional`, `variant` e exceções.
 
 ## Compilar e executar
 
@@ -11,15 +11,15 @@ make verifica
 make roda
 ```
 
-## Classes
+## Classes principais
 
-| Classe | Papel | Herança |
+| Tipo | Papel | Herança |
 |---|---|---|
-| `Item` | base abstrata de publicação | base polimórfica |
-| `Descritivel` | contrato de texto curto | interface pura |
-| `Livro` | livro da coleção | `Item` e `Descritivel`, publicamente |
-| `Revista` | revista da coleção | `Item`, publicamente |
-| `Acervo` | dono da coleção | herança privada de `std::vector` |
+| `Item` | base abstrata | base polimórfica |
+| `Descritivel` | contrato puro para livros | interface sem dados |
+| `Livro` | livro concreto | `Item`, `Descritivel` e contador CRTP |
+| `Revista` | revista concreta | `Item` e contador CRTP |
+| `Acervo` | coleção que guarda publicações | especialização de `Colecao<unique_ptr<Item>>`, com vetor privado |
 
 ## Saída de `make roda`
 
@@ -33,5 +33,17 @@ make roda
 === 3. contadores ===
   dentro: livros vivos=1 criados=3; revistas vivas=1 criadas=2
   depois: livros vivos=0; revistas vivas=0
+=== 4. templates ===
+  ano=1899; assunto=Literatura brasileira
+  contadores: livros=3; revistas=2
+=== 5. erros ===
+  Memórias Póstumas — Machado de Assis (1881)
+  recusado: título vazio
+  recusado: autor vazio
+  recusado: ano inválido
+  recusado: livro já cadastrado
+  busca ausente: nullopt
+  variant: título vazio; exigir: título vazio [dados do livro]
+  empréstimo: livro já emprestado [1]
 vivos=0
 ```

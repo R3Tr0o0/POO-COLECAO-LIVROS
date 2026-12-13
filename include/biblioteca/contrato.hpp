@@ -2,9 +2,9 @@
 #include "biblioteca/acervo.hpp"
 #include "biblioteca/livro.hpp"
 #include "biblioteca/revista.hpp"
+#include <memory>
 #include <type_traits>
 #include <vector>
-#include <memory>
 
 static_assert(std::is_abstract_v<biblioteca::Item>, "Item deve ser abstrato.");
 static_assert(std::has_virtual_destructor_v<biblioteca::Item>, "Item precisa de destrutor virtual.");
