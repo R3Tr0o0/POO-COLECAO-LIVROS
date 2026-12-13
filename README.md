@@ -1,27 +1,45 @@
-# Coleção de livros — v2.0
+# Coleção de livros — v3.0
 
-O projeto organiza livros e revistas por título, autor e dados de publicação. O acervo é dono dos itens e permite consultar os objetos pela classe base, sem precisar perguntar qual tipo concreto está armazenado.
+O projeto cataloga livros e revistas. O núcleo mantém os dados, valida cadastros e responde buscas; ele não depende do terminal nem do Qt. O acervo usa `unique_ptr` para ser dono dos itens e a coleção Qt mostra um resumo dos mesmos objetos.
 
-Na v2.0, `Colecao<T>` reaproveita a mesma ideia para guardar anos e assuntos. O serviço valida cadastros e mostra três formas de tratar falhas: `optional`, `variant` e exceções.
+A v3.0 mantém o programa de terminal e acrescenta uma janela Qt Widgets. Os dois executáveis usam a mesma biblioteca. A janela cadastra e busca livros, mostra recusas no status e abre um diálogo quando uma exceção é lançada.
 
-## Compilar e executar
+## Compilar no Windows com MSYS2
+
+Abra o terminal **MSYS2 UCRT64**, instale os pacotes necessários e compile:
 
 ```sh
-make verifica
-make roda
+pacman -S --needed make mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-qt6-base
+make limpa
+make
+```
+
+O comando `make` cria `build/biblioteca_terminal.exe` e `build/biblioteca_gui.exe`. Para abrir a janela:
+
+```sh
+./build/biblioteca_gui.exe
+```
+
+Para rodar o terminal, use `./build/biblioteca_terminal.exe`. Para compilar só o núcleo e o terminal, sem procurar Qt:
+
+```sh
+cmake -S . -B build-sem-qt -DBIBLIOTECA_BUILD_GUI=OFF
+cmake --build build-sem-qt
 ```
 
 ## Classes principais
 
 | Tipo | Papel | Herança |
 |---|---|---|
-| `Item` | base abstrata | base polimórfica |
-| `Descritivel` | contrato puro para livros | interface sem dados |
+| `Item` | base abstrata das publicações | base polimórfica |
+| `Descritivel` | contrato cumprido pelo livro | interface pura |
 | `Livro` | livro concreto | `Item`, `Descritivel` e contador CRTP |
 | `Revista` | revista concreta | `Item` e contador CRTP |
-| `Acervo` | coleção que guarda publicações | especialização de `Colecao<unique_ptr<Item>>`, com vetor privado |
+| `Acervo` | coleção polimórfica | especialização com vetor privado |
+| `Janela` | interface Qt | `QWidget` primeiro, depois `Apresentavel` |
+| `Terminal` | interface de texto | `Apresentavel` |
 
-## Saída de `make roda`
+## Saída do terminal
 
 ```text
 === 1. acervo polimorfico ===
@@ -45,5 +63,6 @@ make roda
   busca ausente: nullopt
   variant: título vazio; exigir: título vazio [dados do livro]
   empréstimo: livro já emprestado [1]
+  Publicações no acervo: 1
 vivos=0
 ```

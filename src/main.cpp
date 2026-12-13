@@ -1,6 +1,7 @@
 #include "biblioteca/contrato.hpp"
 #include "biblioteca/colecao.hpp"
 #include "biblioteca/servico.hpp"
+#include "biblioteca/terminal.hpp"
 #include <iostream>
 #include <memory>
 #include <string>
@@ -73,6 +74,8 @@ int main() {
         } catch (const LivroIndisponivel& erro) {
             std::cout << "  empréstimo: " << erro.what() << " [" << erro.codigo() << "]\n";
         }
+        Terminal terminal(servico);
+        std::cout << "  " << terminal.texto() << '\n';
     }
 
     std::cout << "vivos=" << ContadorLivro::vivos + ContadorRevista::vivos << '\n';

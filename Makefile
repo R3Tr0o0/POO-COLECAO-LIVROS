@@ -1,6 +1,10 @@
 .PHONY: all roda verifica limpa
+QT_PREFIX =
+ifneq ($(MINGW_PREFIX),)
+QT_PREFIX = -DCMAKE_PREFIX_PATH=$(MINGW_PREFIX)
+endif
 all:
-	cmake -S . -B build
+	cmake -S . -B build $(QT_PREFIX)
 	cmake --build build
 roda: all
 	./build/biblioteca_terminal

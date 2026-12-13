@@ -25,3 +25,20 @@ Capturas feitas com GNU C++ 16.2.0 usando o portão de avisos do projeto.
 3. Acrescentando `nova_causa` ao enum sem atualizar o switch: `error: enumeration value 'nova_causa' not handled in switch [-Werror=switch]`.
 
 `make limpa` seguido de `make verifica` passou; a saída terminou em `vivos=0`.
+
+## Unidade III — o segundo front-end
+
+9. A validação e a busca saíram de `main` e foram para `Servico`; agora terminal e janela chamam o mesmo núcleo.
+10. `BIBLIOTECA_BUILD_GUI` liga a GUI. `cmake -S . -B build -DBIBLIOTECA_BUILD_GUI=OFF` constrói sem executar `find_package(Qt6)`; com `ON`, o CMake procura Qt e constrói `biblioteca_gui`.
+11. A janela é dona dos widgets pela árvore do Qt; o acervo do núcleo continua dono de cada publicação via `unique_ptr`. A conversão de `std::string` para `QString` só aparece em `janela.cpp`.
+12. `QObject` tem identidade, pai, filhos e conexões. Duas bases QObject criariam duas identidades para a mesma janela; por isso `QWidget` é a primeira base e `Apresentavel`, sem estado, vem depois.
+
+## O que o Qt disse
+
+As quebras foram feitas em cópias temporárias e desfeitas antes do build final.
+
+1. Com AUTOMOC desligado, a ligação falhou: `undefined reference to 'vtable for biblioteca::Janela'`.
+2. Pondo `Apresentavel` antes de `QWidget`, o moc/compilador apontou: `error: 'staticMetaObject' is not a member of 'biblioteca::Apresentavel'`.
+3. Fazendo `JanelaDupla` herdar de `QWidget` e `QLabel`, o moc avisou `Class JanelaDupla inherits from two QObject subclasses QWidget and QLabel. This is not supported!`; depois o compilador acusou `error: 'QObject' is an ambiguous base of 'JanelaDupla'`.
+
+Com o código restaurado, `make limpa` e `make verifica` passaram em MSYS2 UCRT64 com Qt 6. A biblioteca, o terminal e a GUI foram compilados com o portão de avisos.
